@@ -2,11 +2,13 @@ public class Item {
     public String nome;
     public double preco;
     public int quantidade;
+    private double peso;
 
-    public Item(String nome, double preco, int quantidade) {
+    public Item(String nome, double preco, int quantidade, double peso) {
         this.nome = nome;
         this.preco = preco;
         this.quantidade = quantidade;
+        this.peso = peso;
     }
 
     public String getNome() {
@@ -26,5 +28,7 @@ public class Item {
         return preco * quantidade;
     }
 
-
+    public double calcularPesoTotal() {
+        return peso * quantidade;
+    }
 }

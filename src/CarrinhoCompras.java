@@ -4,6 +4,7 @@ public class CarrinhoCompras{
     private boolean pago;
     private ArrayList<Item> items;
     private PagamentoStrategy pagamentoStrategy;
+    private FreteStrategy freteStrategy;
 
     public CarrinhoCompras() {
         items = new ArrayList<Item>();
@@ -43,6 +44,29 @@ public class CarrinhoCompras{
         this.pagamentoStrategy = pagamentoStrategy;
     }
 
+    public void setFreteStrategy(FreteStrategy freteStrategy) {
+        this.freteStrategy = freteStrategy;
+    }
+
+    public double calcularPesoTotal() {
+        double pesoTotal = 0;
+
+        for (Item item : items) {
+            pesoTotal += item.calcularPesoTotal();
+        }
+
+        return pesoTotal;
+    }
+    public double calcularFrete() {
+        if (freteStrategy == null) {
+            System.out.println("Nenhuma estratégia de frete selecionada.");
+            return 0;
+        }
+
+        double pesoTotal = calcularPesoTotal();
+        return freteStrategy.calcular(pesoTotal);
+    }
+
     public void realizarPagamento() {
         if (pagamentoStrategy == null) {
             System.out.println("Nenhuma forma de pagamento selecionada.");
@@ -50,12 +74,17 @@ public class CarrinhoCompras{
         }
         items = new ArrayList<Item>();
 
+        double totalProdutos = calculaTotal();
+        double valorFrete = calcularFrete();
+        double totalFinal = totalProdutos + valorFrete;
+
+        System.out.println("Total dos produtos: R$ " + totalProdutos);
+        System.out.println("Valor do frete: R$ " + valorFrete);
+        System.out.println("Total final: R$ " + totalFinal);
+
+        pagamentoStrategy.pagar(totalFinal);
         pago = true;
-        double total = calculaTotal();
-        pagamentoStrategy.pagar(total);
     }
 
-    public double calculaFrete() {
 
-    }
 }
